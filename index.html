@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodolfo Dias | Full Stack Developer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <nav class="navbar">
+                <div class="navbar-logo">RODOLFO DIAS.Dev</div>
+                <ul class="navbar-links">
+                    <li><a href="#banner" class="nav-link">Início</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="#cards" class="nav-link">Projetos</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section id="banner" class="banner">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" alt="Grid de Fundo" class="banner-image">
+            <div class="banner-overlay"></div>
+            
+            <div class="banner-content">
+                <div class="profile-avatar-wrapper">
+                    <img src="eu.png" alt="Rodolfo Dias" class="profile-avatar-img">
+                </div>
+                <h1 class="banner-title">RODOLFO DIAS</h1>
+                <p class="banner-subtitle">FULL STACK DEVELOPER | FRONTEND ENGINEER</p>
+            </div>
+        </section>
+
+        <section id="sobre" class="sobre">
+            <h2 class="sobre-titulo">Sobre Mim</h2>
+            <p class="sobre-texto">
+                Desenvolvedor focado em Engenharia Front-End e arquitetura de sistemas robustos. Especialista em quebrar layouts complexos através de engenharia reversa visual, transformando protótipos de alta fidelidade em componentes limpos, performáticos e semanticamente estruturados.
+            </p>
+        </section>
+
+        <section id="cards" class="cards-section">
+            <h2 class="cards-titulo">Destaques e Competências</h2>
+            <p style="color: #64748b; margin-top: -2rem; margin-bottom: 2.5rem; font-size: 0.95rem;">Clique em um card para visualizar o projeto</p>
+            
+            <div class="cards-grid">
+    <div class="card" data-titulo="Componentização" data-img="imagem1.JPG">
+        <h3 class="card-titulo">Componentização</h3>
+        <p class="card-descricao">Modularização avançada de interfaces estruturadas in blocos atômicos isolados reutilizáveis.</p>
+    </div>
+
+    <div class="card" data-titulo="Arquitetura Visual" data-img="imagen2.JPG">
+        <h3 class="card-titulo">Arquitetura Visual</h3>
+        <p class="card-descricao">Aplicação rígida de design tokens, manipulação precisa de Box Model e controle total de fluxos.</p>
+    </div>
+
+    <div class="card" data-titulo="Full Stack Core" data-img="imagen3.png">
+        <h3 class="card-titulo">Full Stack Core</h3>
+        <p class="card-descricao">Construção de aplicações completas, integrando ecossistemas de APIs com layouts responsivos.</p>
+    </div>
+</div>
+        </section>
+
+        <section id="contato" class="contato">
+            <h2 class="contato-titulo">Redes & Contatos</h2>
+            <p class="contato-descricao">Acesse meus canais oficiais ou inicie uma conversa direta.</p>
+            
+            <div class="contato-info">
+              <div class="contato-info">
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Rodolfodgcomunicacao@gmail.com" target="_blank" class="contato-item">
+        <span class="contato-label">Email</span>
+        <span class="contato-value"></span>
+    </a>
+                <a href="https://github.com/rodolfodg" target="_blank" class="contato-item">
+                    <span class="contato-label">GitHub</span>
+                    <span class="contato-value"></span>
+                </a>
+                <a href="https://linkedin.com/in/rodolfo-dias-guedes-4b8203265/" target="_blank" class="contato-item">
+                    <span class="contato-label">LinkedIn</span>
+                    <span class="contato-value"></span>
+                </a>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p class="footer-copy">&copy; 2026 Rodolfo Dias. todos os direitos reservados.</p>
+        </footer>
+
+    </div>
+
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3 id="modal-title" class="modal-title">Título do Projeto</h3>
+            <div class="modal-body">
+                <img id="modal-img" src="" alt="Preview do Projeto">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const modal = document.getElementById('project-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalImg = document.getElementById('modal-img');
+        const closeBtn = document.querySelector('.modal-close');
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const title = card.getAttribute('data-titulo');
+                const imgSrc = card.getAttribute('data-img');
+                
+                modalTitle.textContent = title;
+                modalImg.src = imgSrc;
+                modal.classList.add('active');
+            });
+        });
+
+        // Fecha no botão X
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        // Fecha se clicar fora da janela do modal
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>
